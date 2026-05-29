@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<head>
+    <title>log</title>
+     <link rel="stylesheet" href="gym.css">
+</head>
+
+<body>
+    <table>
+      <thead>
+          <tr>
+              <th>exercise</th>
+              <th>reps</th>
+              <th>weight</th>
+            </tr>
+       </thead>
+          <tbody id = "tablebody"></tbody>
+     </table>
+    <script>
+
+     let history = JSON.parse(localStorage.getItem("history")) || [];
+
+        let tablebody = document.getElementById("tablebody");
+
+         for(let i = 0; i < history.length; i++) {
+
+           tablebody.innerHTML += `
+
+              <tr>
+
+               <td>${history[i].exercise}</td>
+
+               <td>${history[i].reps}</td>
+
+               <td>${history[i].weight}</td>
+
+            </tr>
+
+             `;
+          }           
+
+    </script>
+</body>
